@@ -14,13 +14,13 @@ def norm(s):
     return None
 def single(e):
     p = f"Classify this news item into exactly one of: World, Sports, Business, Sci/Tech. Reply with the label only.\n\n{e['text']}"
-    r = run_grok(p, f"id{e['id']}", CSV, "024-single", 1, cwd=tempfile.mkdtemp(), extra=LEAN)
+    r = run_grok(p, f"id{e['id']}", CSV, "news-topic-single", 1, cwd=tempfile.mkdtemp(), extra=LEAN)
     return [{"id": e["id"], "gold": e["label"], "pred": norm(r["text"]), "raw": r["text"][:80]}]
 def batch(chunk, k):
     items = "\n".join(f"{j+1}. {e['text']}" for j, e in enumerate(chunk))
     p = ("Classify each numbered news item into exactly one of: World, Sports, Business, Sci/Tech. "
          "Reply with one line per item in the form '<number>: <label>' and nothing else.\n\n" + items)
-    r = run_grok(p, f"batch{k}", CSV, "024-batch", 1, cwd=tempfile.mkdtemp(), extra=LEAN)
+    r = run_grok(p, f"batch{k}", CSV, "news-topic-batch", 1, cwd=tempfile.mkdtemp(), extra=LEAN)
     got = {int(m.group(1)): m.group(2) for m in re.finditer(r"^\s*(\d+)\s*[:.)-]\s*(.+)$", r["text"], re.M)}
     return [{"id": e["id"], "gold": e["label"], "pred": norm(got.get(j + 1, "")), "raw": got.get(j + 1, "")} for j, e in enumerate(chunk)]
 done = {o["id"]: o for o in (json.load(open(OUT)) if os.path.exists(OUT) else [])}

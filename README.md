@@ -1,5 +1,5 @@
-# tiny-model-narrow-job
+# Tiny models for narrow jobs
 
-Experiment arms in this repo. Each folder has its own README, code, raw results, chart and verdict.
+Independent studies, each with its own methods, code, results, and conclusions.
 
-- [`024-tiny-model-vs-grok`](024-tiny-model-vs-grok/) #024 Tiny local model vs Grok: news-topic classification
+- [Tiny local models vs Grok: news-topic classification](tiny-model-vs-grok/)

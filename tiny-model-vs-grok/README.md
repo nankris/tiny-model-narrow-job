@@ -1,4 +1,4 @@
-# #024 Tiny local model vs Grok: news-topic classification
+# Tiny local model vs Grok: news-topic classification
 
 **Question.** For a simple, high-volume task (sorting news headlines into 4 topics), how close do tiny local models running on a CPU get to Grok, and what does each cost?
 
@@ -9,18 +9,18 @@
 - **Grok:** Grok Build CLI 1.0.52 on SuperGrok, model reported as `grok-4.7-build`. Lean flags: `--system-prompt-override "You are a news topic classifier." --disable-web-search --no-subagents --tools read_file`, 6 calls in parallel, run 2026-10-14 19:51–19:56 IST.
   - `MODE=single`: 1 item per call, 200 calls.
   - `MODE=batch`: 20 numbered items per call, answers as `<n>: <label>`, 10 calls.
-- **Local (CPU only, 2 threads, 2-vCPU arm64 sandbox, 7.9 GB RAM):**
+- **Local (CPU only, 2 threads, 2-vCPU arm64 machine, 7.9 GB RAM):**
   - SmolLM2-360M-Instruct, 4-shot chat prompt (one example per class), label chosen by comparing next-token logits for the 4 label words (one forward pass per item).
   - SmolLM2-360M-Instruct as a frozen encoder: mean-pooled last hidden state → logistic regression trained on 1,000 train rows.
   - TF-IDF (1–2-grams) + logistic regression on 4,000 train rows.
 
 ```bash
-source /workspace/tools/setup.sh
-PY=/workspace/tools/mlenv/bin/python          # venv with torch/transformers/sklearn/pandas
+cd tiny-model-vs-grok  # from the repository root
+PY=python  # environment with datasets/torch/transformers/scikit-learn/pandas/matplotlib
 $PY scripts/prep.py
-MODE=single $PY scripts/run_024_grok.py; MODE=batch $PY scripts/run_024_grok.py
-MODEL=<path to SmolLM2-360M-Instruct> $PY scripts/run_024_local.py
-$PY scripts/analyse_024.py                   # -> results/summary.csv, results/summary.json, chart.png
+MODE=single $PY scripts/run_grok.py; MODE=batch $PY scripts/run_grok.py
+MODEL="/path/to/SmolLM2-360M-Instruct" $PY scripts/run_local.py
+$PY scripts/analyse_results.py                   # -> results/summary.csv, results/summary.json, chart.png
 ```
 
 ## Results (200 items)
@@ -47,4 +47,4 @@ Chart: `chart.png`. Raw call logs: `results/grok_calls_*.csv` (exact usage and `
 - AG News is old and public; Grok has likely seen it, and AG News labels themselves are noisy (many Business/Sci-Tech items are genuinely ambiguous), which caps everyone near 90%.
 - The 4-shot result reflects first-token scoring with a 360M model and a long few-shot prompt; a better prompt or calibration might help, but the collapse to one label is typical of models this small.
 - The trained baselines need labelled data (1K–4K rows). Grok needed none.
-- Local timings are from a shared 2-core sandbox; treat them as rough.
+- Local timings are from a shared 2-core machine; treat them as rough.

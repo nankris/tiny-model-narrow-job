@@ -7,7 +7,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from sklearn.linear_model import LogisticRegression
 from sklearn.feature_extraction.text import TfidfVectorizer
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL = os.environ.get("MODEL", "/workspace/projects/4e0e7b68-80db-40d3-a6d5-b21cf99d82b6/work/SmolLM2-360M-Instruct")  # HuggingFaceTB/SmolLM2-360M-Instruct
+MODEL = os.environ.get("MODEL", "HuggingFaceTB/SmolLM2-360M-Instruct")
 LAB = ["World", "Sports", "Business", "Sci/Tech"]
 TE = json.load(open(f"{D}/results/test200.json")); TR = json.load(open(f"{D}/results/train4000.json"))
 torch.set_num_threads(2); res = {}

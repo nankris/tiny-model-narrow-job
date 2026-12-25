@@ -1,6 +1,6 @@
 # Do you need a frontier model to sort news? I tested Grok against a 360M model and a 20-year-old trick
 
-*Draft for Tech in General: real numbers, 14–15 Oct 2026.*
+*14–15 Oct 2026.*
 
 A lot of "AI" jobs are really just sorting: which topic is this email, this headline, this ticket? I wanted to know how much model that actually takes.
 
@@ -42,4 +42,4 @@ When you have **no labelled data**, when the categories change often, or when th
 
 Everyone struggled with the same pair: Business vs Sci/Tech. "Apple's earnings beat estimates" is both, and the dataset's labels are noisy there.
 
-*Caveats: 200 items, so gaps under 3 points are noise. AG News is public and probably in Grok's training data. Local timings are from a shared sandbox.*
+*Caveats: 200 items, so gaps under 3 points are noise. AG News is public and probably in Grok's training data. Local timings are from a shared machine.*
